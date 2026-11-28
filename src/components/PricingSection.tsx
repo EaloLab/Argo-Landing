@@ -93,15 +93,9 @@ export function PricingSection({ t }: PricingSectionProps) {
                   </p>
                 </div>
 
-                <a
-                  href={config.urls.hotmartCheckout}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm sm:text-base font-bold text-[#121212] hover:bg-[#059669] hover:text-white transition-all shadow-lg shadow-[#10B981]/25 shrink-0"
-                >
-                  {t.pricing.proPlan.cta}
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+                <span className="inline-flex items-center justify-center rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-2 text-xs sm:text-sm font-semibold text-[#10B981] shrink-0">
+                  {t.pricing.proPlan.highlightPill}
+                </span>
               </div>
 
               <p className="text-sm text-zinc-300 leading-relaxed">{t.pricing.proPlan.description}</p>

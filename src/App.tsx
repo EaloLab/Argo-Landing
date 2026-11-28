@@ -9,6 +9,7 @@ import { LegalPage } from './components/LegalPage';
 import { ModulesGrid } from './components/ModulesGrid';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
+import { ProblemSection } from './components/ProblemSection';
 import { useTranslations } from './i18n';
 import type { Locale } from './i18n/types';
 
@@ -87,6 +88,7 @@ export function App() {
         <main className="flex-1">
           <Hero t={t} onOpenIosGuide={openIosGuide} />
           <ArchitectureStrip t={t} />
+          <ProblemSection t={t} />
           <FeatureSpotlights t={t} />
           <ModulesGrid t={t} />
           <PricingSection t={t} />

@@ -40,6 +40,17 @@ export interface Translations {
       badge: string;
     }>;
   };
+  problem: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    painPoints: string[];
+    solutionTag: string;
+    solutionTitle: string;
+    solutionDescription: string;
+    solutionHighlight: string;
+    solutionCta: string;
+  };
   spotlights: {
     eyebrow: string;
     title: string;
@@ -82,6 +93,7 @@ export interface Translations {
       badge: string;
       price: string;
       period: string;
+      highlightPill: string;
       description: string;
       cta: string;
       ctaNote: string;

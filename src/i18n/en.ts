@@ -16,13 +16,13 @@ export const en: Translations = {
   },
   hero: {
     badge: 'ARGO: Wealth & Portfolio · Web, Android & iPhone',
-    titleStart: 'Your finances, ',
+    titleStart: 'Take full control of your finances, ',
     titleHighlight: 'net worth & investments',
     titleEnd: ' in one place.',
     subtitle:
-      'Log expenses instantly even without internet, track your multi-broker portfolio, and manage any currency or cryptocurrency with automatic sync across Web and Android.',
+      'Stop relying on fragile spreadsheets and scattered apps. Organize accounts, track spending in any currency, and follow your multi-broker portfolio even offline.',
     primaryCta: `Get Argo Pro — ${formattedPrice}`,
-    primarySubnote: 'One-time payment · Lifetime license · No Web subscriptions',
+    primarySubnote: 'One-time payment · Lifetime license · Updates included · No subscriptions',
     secondaryCta: 'Open Argo',
     androidCta: 'Available on Google Play',
     iosCta: 'Using iPhone? Install from Safari',
@@ -53,6 +53,24 @@ export const en: Translations = {
           'Your financial data belongs to you. Generate clean accounting statements in PDF or export full CSV backups whenever you need.',
       },
     ],
+  },
+  problem: {
+    eyebrow: 'The problem',
+    title: 'Is your money scattered across banks, spreadsheets, brokers, and notes?',
+    description:
+      'A bank account here, investments in multiple brokers there, expenses in spreadsheets, and debts in your head. Getting true financial clarity is hard when everything lives in separate places.',
+    painPoints: [
+      'Do you know what your true net worth is right now?',
+      'Are all your investments, dividends, and fees organized in one view?',
+      'Do you catch budget limits before overspending each month?',
+      'Can you check your financial picture without opening four different tools?',
+    ],
+    solutionTag: 'The solution',
+    solutionTitle: 'Meet ARGO: your financial command center',
+    solutionDescription:
+      'ARGO brings your liquid accounts, budgets, debts, net worth, and investments together in one fast, dark, synced platform so you can make decisions with clarity.',
+    solutionHighlight: 'Better organization. Stronger control. Smarter decisions.',
+    solutionCta: 'Start with Argo',
   },
   spotlights: {
     eyebrow: 'Argo in action',
@@ -187,8 +205,9 @@ export const en: Translations = {
       badge: 'One-Time Payment · Lifetime Access',
       price: formattedPrice,
       period: 'One-time payment (no Web subscriptions)',
+      highlightPill: 'No subscriptions · Updates included',
       description:
-        'Unlock the full power of Argo on Web and Android with the same account, forever.',
+        'Unlock the full power of Argo on Web, Android, and iPhone with one account, forever.',
       cta: `Get Argo Pro — ${formattedPrice}`,
       ctaNote: `One-time payment of ${formattedPrice} securely processed by Hotmart.`,
       features: [
@@ -199,7 +218,7 @@ export const en: Translations = {
         'Dividend tracking, fees, and advanced charts',
         'Vacation Mode by trip tag and currency',
         'PDF statement exports and full CSV backups',
-        'Lifetime access on Web and Android with one account',
+        'Lifetime access on Web & Android with updates included',
       ],
     },
     activation: {
@@ -267,11 +286,26 @@ export const en: Translations = {
         question: 'How does the 7-day guarantee work?',
         answer: `Your purchase is covered by an unconditional ${config.pricing.guaranteeDays}-day satisfaction guarantee backed directly by Hotmart. If for any reason Argo Pro does not meet your expectations within that period, you can request a full refund through Hotmart or by emailing us at ${config.support.email}.`,
       },
+      {
+        question: 'Are updates included with the lifetime license?',
+        answer:
+          'Yes. Your Argo Pro lifetime license includes product updates covered by the license with no extra fees or monthly renewals.',
+      },
+      {
+        question: 'Do I need financial expertise to use Argo?',
+        answer:
+          'No. Argo is built for anyone who wants clarity over their money: you can start by logging accounts and daily expenses in seconds, then use budgets, goals, or investment tracking at your own pace.',
+      },
+      {
+        question: 'What happens if I switch phones or computers?',
+        answer:
+          'You never lose your data or license. Signing in with the same account on your new device (Web, Android, or iPhone) automatically restores your synced records and your Argo Pro plan.',
+      },
     ],
   },
   finalCta: {
     badge: `Lifetime License · ${config.pricing.guaranteeDays}-Day Guarantee`,
-    title: 'Take full control of your net worth today',
+    title: 'Stop managing your finances in separate places. Take control today.',
     subtitle:
       'Start free in seconds or lock in lifetime access to Argo Pro with a single payment and no monthly fees.',
     primaryCta: `Get Argo Pro — ${formattedPrice}`,

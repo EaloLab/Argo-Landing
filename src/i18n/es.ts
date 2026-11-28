@@ -16,13 +16,13 @@ export const es: Translations = {
   },
   hero: {
     badge: 'ARGO: Patrimonio y Finanzas · Web, Android e iPhone',
-    titleStart: 'Tus finanzas, ',
+    titleStart: 'Toma el control de tus finanzas, ',
     titleHighlight: 'patrimonio e inversiones',
     titleEnd: ' en un solo lugar.',
     subtitle:
-      'Registra gastos al instante incluso sin internet, sigue tu portafolio multi-broker y opera en cualquier moneda o criptomoneda con sincronización automática entre Web y Android.',
+      'Deja de depender de hojas de cálculo y apps separadas. Organiza cuentas, controla gastos en cualquier moneda y sigue tu portafolio multi-broker incluso sin internet.',
     primaryCta: `Obtener Argo Pro — ${formattedPrice}`,
-    primarySubnote: 'Pago único · Licencia perpetua · Sin mensualidades en Web',
+    primarySubnote: 'Pago único · Licencia perpetua · Actualizaciones incluidas · Sin mensualidades',
     secondaryCta: 'Abrir Argo',
     androidCta: 'Disponible en Google Play',
     iosCta: '¿Usas iPhone? Instálala desde Safari',
@@ -53,6 +53,24 @@ export const es: Translations = {
           'Tu información financiera es tuya. Genera extractos contables limpios en PDF o exporta respaldos completos en CSV cuando lo necesites.',
       },
     ],
+  },
+  problem: {
+    eyebrow: 'El problema',
+    title: '¿Tienes tu dinero repartido entre bancos, Excel, brokers y notas?',
+    description:
+      'Una cuenta en un banco, inversiones en distintos brokers, gastos en hojas de cálculo y deudas en la cabeza. Tener el panorama claro se vuelve difícil cuando todo está separado.',
+    painPoints: [
+      '¿Sabes cuánto vale realmente tu patrimonio neto hoy?',
+      '¿Tienes organizadas todas tus inversiones, dividendos y comisiones?',
+      '¿Controlas tus presupuestos antes de pasarte del límite del mes?',
+      '¿Puedes consultar tu información financiera sin abrir cuatro herramientas distintas?',
+    ],
+    solutionTag: 'La solución',
+    solutionTitle: 'Conoce ARGO: tu centro de control financiero',
+    solutionDescription:
+      'ARGO reúne tus cuentas líquidas, presupuestos, deudas, patrimonio e inversiones en una sola plataforma rápida, oscura y sincronizada para que tomes decisiones con claridad.',
+    solutionHighlight: 'Más organización. Más control. Mejores decisiones.',
+    solutionCta: 'Comenzar con Argo',
   },
   spotlights: {
     eyebrow: 'Argo en acción',
@@ -187,8 +205,9 @@ export const es: Translations = {
       badge: 'Pago Único · Acceso Vitalicio',
       price: formattedPrice,
       period: 'Pago único (sin mensualidades en Web)',
+      highlightPill: 'Sin suscripciones · Actualizaciones incluidas',
       description:
-        'Desbloquea toda la potencia de Argo en Web y Android con la misma cuenta y para siempre.',
+        'Desbloquea toda la potencia de Argo en Web, Android e iPhone con la misma cuenta y para siempre.',
       cta: `Obtener Argo Pro — ${formattedPrice}`,
       ctaNote: `Pago único de ${formattedPrice} procesado de forma segura por Hotmart.`,
       features: [
@@ -199,7 +218,7 @@ export const es: Translations = {
         'Registro de dividendos, comisiones y gráficos avanzados',
         'Modo Vacaciones por etiqueta y divisa de viaje',
         'Exportación de extractos en PDF y respaldo completo CSV',
-        'Acceso vitalicio en Web y Android con la misma cuenta',
+        'Acceso vitalicio en Web y Android con actualizaciones incluidas',
       ],
     },
     activation: {
@@ -267,11 +286,26 @@ export const es: Translations = {
         question: '¿Cómo funciona la garantía de 7 días?',
         answer: `Tu compra cuenta con una garantía incondicional de satisfacción de ${config.pricing.guaranteeDays} días respaldada directamente por Hotmart. Si por cualquier motivo Argo Pro no cumple tus expectativas dentro de ese plazo, puedes solicitar el reembolso completo desde la plataforma de Hotmart o escribiéndonos a ${config.support.email}.`,
       },
+      {
+        question: '¿Las actualizaciones están incluidas en la licencia perpetua?',
+        answer:
+          'Sí. Tu licencia perpetua de Argo Pro incluye las actualizaciones de la plataforma contempladas dentro del producto sin pagos adicionales ni renovaciones mensuales.',
+      },
+      {
+        question: '¿Necesito conocimientos financieros para usar Argo?',
+        answer:
+          'No. Argo está diseñado para cualquier persona que quiera ordenar su dinero: empiezas registrando tus cuentas y gastos diarios en segundos y puedes ir activando presupuestos, metas o portafolio de inversiones a tu ritmo.',
+      },
+      {
+        question: '¿Qué pasa si cambio de celular o computador?',
+        answer:
+          'No pierdes tu información ni tu licencia. Al iniciar sesión con tu misma cuenta en el nuevo dispositivo (Web, Android o iPhone), tus registros sincronizados y tu plan Argo Pro se restauran automáticamente.',
+      },
     ],
   },
   finalCta: {
     badge: `Licencia Perpetua · Garantía de ${config.pricing.guaranteeDays} días`,
-    title: 'Toma el control definitivo de tu patrimonio hoy',
+    title: 'Deja de administrar tus finanzas por separado. Toma el control hoy.',
     subtitle:
       'Empieza gratis en segundos o asegura tu acceso vitalicio a Argo Pro por un único pago y sin mensualidades.',
     primaryCta: `Obtener Argo Pro — ${formattedPrice}`,
