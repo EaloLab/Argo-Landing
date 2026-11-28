@@ -6,9 +6,10 @@ import { AppMockup } from './AppMockup';
 interface HeroProps {
   t: Translations;
   onOpenIosGuide: () => void;
+  onGoToPricing: () => void;
 }
 
-export function Hero({ t, onOpenIosGuide }: HeroProps) {
+export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
   return (
     <section id="top" className="relative overflow-hidden bg-hero-glow">
       <div className="absolute inset-0 bg-fintech-grid pointer-events-none opacity-60" aria-hidden="true" />
@@ -35,6 +36,10 @@ export function Hero({ t, onOpenIosGuide }: HeroProps) {
               <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
                 <a
                   href="#precios"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onGoToPricing();
+                  }}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-base font-bold text-[#121212] hover:bg-[#059669] hover:text-white transition-all shadow-xl shadow-[#10B981]/20"
                 >
                   {t.hero.primaryCta}

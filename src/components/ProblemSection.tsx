@@ -3,9 +3,10 @@ import type { Translations } from '../i18n/types';
 
 interface ProblemSectionProps {
   t: Translations;
+  onGoToPricing: () => void;
 }
 
-export function ProblemSection({ t }: ProblemSectionProps) {
+export function ProblemSection({ t, onGoToPricing }: ProblemSectionProps) {
   return (
     <section className="py-14 sm:py-20 border-b border-white/[0.07] bg-[#131313]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -51,6 +52,10 @@ export function ProblemSection({ t }: ProblemSectionProps) {
               </p>
               <a
                 href="#precios"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onGoToPricing();
+                }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2.5 text-sm font-bold text-[#121212] hover:bg-[#059669] hover:text-white transition-colors shrink-0"
               >
                 {t.problem.solutionCta}

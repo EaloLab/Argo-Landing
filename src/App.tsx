@@ -51,6 +51,8 @@ export function App() {
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
       setRoute('home');
+    } else if (window.location.hash) {
+      window.history.replaceState({}, '', '/');
     }
     if (sectionId) {
       requestAnimationFrame(() => {
@@ -86,9 +88,9 @@ export function App() {
 
       {route === 'home' ? (
         <main className="flex-1">
-          <Hero t={t} onOpenIosGuide={openIosGuide} />
+          <Hero t={t} onOpenIosGuide={openIosGuide} onGoToPricing={() => navigateHome('precios')} />
           <ArchitectureStrip t={t} />
-          <ProblemSection t={t} />
+          <ProblemSection t={t} onGoToPricing={() => navigateHome('precios')} />
           <FeatureSpotlights t={t} />
           <ModulesGrid t={t} />
           <PricingSection t={t} />
