@@ -285,7 +285,7 @@ export const es: Translations = {
       },
       {
         question: '¿Cómo funciona la garantía de 7 días?',
-        answer: `Tu compra cuenta con una garantía incondicional de satisfacción de ${config.pricing.guaranteeDays} días respaldada directamente por Hotmart. Si por cualquier motivo Argo Pro no cumple tus expectativas dentro de ese plazo, puedes solicitar el reembolso completo desde la plataforma de Hotmart o escribiéndonos a ${config.support.email}.`,
+        answer: `Tu compra cuenta con una garantía incondicional de satisfacción de ${config.pricing.guaranteeDays} días respaldada directamente por Hotmart. Si por cualquier motivo Argo Pro no cumple tus expectativas dentro de ese plazo, puedes solicitar el reembolso completo desde la plataforma de Hotmart o escribiéndonos a ${config.support.emailEs}.`,
       },
       {
         question: '¿Las actualizaciones están incluidas en la licencia perpetua?',
@@ -324,6 +324,7 @@ export const es: Translations = {
     terms: 'Términos y Condiciones',
     privacy: 'Política de Privacidad',
     supportLabel: 'Correo de soporte',
+    supportEmail: config.support.emailEs,
     developedBy: 'Desarrollado por',
     hotmartNote: `Pagos procesados de forma segura por Hotmart con garantía incondicional de ${config.pricing.guaranteeDays} días.`,
     copyright: `© ${config.brand.year} ${config.brand.studioName}. Todos los derechos reservados.`,
@@ -337,7 +338,7 @@ export const es: Translations = {
         {
           heading: '1. Identificación del titular',
           body: [
-            `${config.brand.appFullName} ("Argo") es un software desarrollado y operado por ${config.brand.studioName}. Para cualquier consulta comercial, técnica o de soporte puedes escribir a ${config.support.email}.`,
+            `${config.brand.appFullName} ("Argo") es un software desarrollado y operado por ${config.brand.studioName}. Para cualquier consulta comercial, técnica o de soporte puedes escribir a ${config.support.emailEs}.`,
           ],
         },
         {
@@ -382,7 +383,7 @@ export const es: Translations = {
         {
           heading: '1. Responsable del tratamiento',
           body: [
-            `${config.brand.studioName}, creador de ${config.brand.appFullName}, respeta la privacidad financiera de sus usuarios. Para ejercer derechos de acceso, rectificación o eliminación de datos, contáctanos en ${config.support.email}.`,
+            `${config.brand.studioName}, creador de ${config.brand.appFullName}, respeta la privacidad financiera de sus usuarios. Para ejercer derechos de acceso, rectificación o eliminación de datos, contáctanos en ${config.support.emailEs}.`,
           ],
         },
         {
@@ -403,7 +404,7 @@ export const es: Translations = {
           heading: '4. Exportación, respaldo y eliminación de datos',
           body: [
             'Puedes exportar tus movimientos y reportes en formatos PDF y CSV en cualquier momento desde la aplicación.',
-            `Si deseas eliminar tu cuenta y los registros sincronizados en la nube, puedes solicitarlo escribiendo desde tu correo registrado a ${config.support.email}.`,
+            `Si deseas eliminar tu cuenta y los registros sincronizados en la nube, puedes solicitarlo escribiendo desde tu correo registrado a ${config.support.emailEs}.`,
           ],
         },
         {

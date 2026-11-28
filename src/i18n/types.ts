@@ -147,6 +147,7 @@ export interface Translations {
     terms: string;
     privacy: string;
     supportLabel: string;
+    supportEmail: string;
     developedBy: string;
     hotmartNote: string;
     copyright: string;

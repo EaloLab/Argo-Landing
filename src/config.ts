@@ -3,12 +3,16 @@
  * Edita aquí el enlace de checkout de Hotmart, el precio, el enlace de Google Play,
  * el correo de soporte y las rutas de logos/capturas.
  */
+function normalizeUrl(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  if (!trimmed) return fallback;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 const envProPrice = Number(import.meta.env.VITE_PRO_PRICE);
-const envWebApp = import.meta.env.VITE_WEB_APP_URL?.trim();
-const envHotmart = import.meta.env.VITE_HOTMART_CHECKOUT?.trim();
-const envGooglePlay = import.meta.env.VITE_GOOGLE_PLAY_URL?.trim();
-const envStudioUrl = import.meta.env.VITE_STUDIO_URL?.trim();
 const envSupportEmail = import.meta.env.VITE_SUPPORT_EMAIL?.trim();
+const envSupportEmailEs = import.meta.env.VITE_SUPPORT_EMAIL_ES?.trim();
+const envSupportEmailEn = import.meta.env.VITE_SUPPORT_EMAIL_EN?.trim();
 
 export const config = {
   brand: {
@@ -18,10 +22,13 @@ export const config = {
     year: 2026,
   },
   urls: {
-    webApp: envWebApp || 'https://argoapp.pages.dev',
-    hotmartCheckout: envHotmart || 'https://pay.hotmart.com/L108626040K',
-    googlePlay: envGooglePlay || 'https://play.google.com/store/apps/details?id=com.ealo.ealowallet',
-    studio: envStudioUrl || 'https://ealo.pages.dev/',
+    webApp: normalizeUrl(import.meta.env.VITE_WEB_APP_URL, 'https://argoapp.pages.dev'),
+    hotmartCheckout: normalizeUrl(import.meta.env.VITE_HOTMART_CHECKOUT, 'https://pay.hotmart.com/L108626040K'),
+    googlePlay: normalizeUrl(
+      import.meta.env.VITE_GOOGLE_PLAY_URL,
+      'https://play.google.com/store/apps/details?id=com.ealo.ealowallet'
+    ),
+    studio: normalizeUrl(import.meta.env.VITE_STUDIO_URL, 'https://ealo.pages.dev/'),
   },
   pricing: {
     proPrice: Number.isFinite(envProPrice) && envProPrice > 0 ? envProPrice : 9.99,
@@ -29,7 +36,8 @@ export const config = {
     guaranteeDays: 7,
   },
   support: {
-    email: envSupportEmail || 'luiscarlosealo@gmail.com',
+    emailEs: envSupportEmailEs || envSupportEmail || 'soporte@argoapp.app',
+    emailEn: envSupportEmailEn || envSupportEmail || 'support@argoapp.app',
   },
   assets: {
     logos: {

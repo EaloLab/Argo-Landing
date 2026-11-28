@@ -96,11 +96,11 @@ export function Footer({ t, onNavigateLegal }: FooterProps) {
             </p>
             <p className="text-xs text-zinc-500">{t.footer.supportLabel}</p>
             <a
-              href={`mailto:${config.support.email}`}
+              href={`mailto:${t.footer.supportEmail}`}
               className="inline-flex items-center gap-2 text-sm font-medium text-[#10B981] hover:text-white transition-colors break-all"
             >
               <Mail className="w-4 h-4 shrink-0" />
-              {config.support.email}
+              {t.footer.supportEmail}
             </a>
             <p className="text-xs text-zinc-500 leading-relaxed pt-1">{t.footer.hotmartNote}</p>
           </div>

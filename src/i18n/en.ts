@@ -285,7 +285,7 @@ export const en: Translations = {
       },
       {
         question: 'How does the 7-day guarantee work?',
-        answer: `Your purchase is covered by an unconditional ${config.pricing.guaranteeDays}-day satisfaction guarantee backed directly by Hotmart. If for any reason Argo Pro does not meet your expectations within that period, you can request a full refund through Hotmart or by emailing us at ${config.support.email}.`,
+        answer: `Your purchase is covered by an unconditional ${config.pricing.guaranteeDays}-day satisfaction guarantee backed directly by Hotmart. If for any reason Argo Pro does not meet your expectations within that period, you can request a full refund through Hotmart or by emailing us at ${config.support.emailEn}.`,
       },
       {
         question: 'Are updates included with the lifetime license?',
@@ -324,6 +324,7 @@ export const en: Translations = {
     terms: 'Terms & Conditions',
     privacy: 'Privacy Policy',
     supportLabel: 'Support email',
+    supportEmail: config.support.emailEn,
     developedBy: 'Developed by',
     hotmartNote: `Payments securely processed by Hotmart with an unconditional ${config.pricing.guaranteeDays}-day guarantee.`,
     copyright: `© ${config.brand.year} ${config.brand.studioName}. All rights reserved.`,
@@ -337,7 +338,7 @@ export const en: Translations = {
         {
           heading: '1. Owner identification',
           body: [
-            `ARGO: Wealth & Portfolio ("Argo") is software developed and operated by ${config.brand.studioName}. For any commercial, technical, or support inquiries, you can write to ${config.support.email}.`,
+            `ARGO: Wealth & Portfolio ("Argo") is software developed and operated by ${config.brand.studioName}. For any commercial, technical, or support inquiries, you can write to ${config.support.emailEn}.`,
           ],
         },
         {
@@ -382,7 +383,7 @@ export const en: Translations = {
         {
           heading: '1. Data controller',
           body: [
-            `${config.brand.studioName}, creator of ARGO: Wealth & Portfolio, respects the financial privacy of its users. To exercise rights of access, rectification, or deletion of data, contact us at ${config.support.email}.`,
+            `${config.brand.studioName}, creator of ARGO: Wealth & Portfolio, respects the financial privacy of its users. To exercise rights of access, rectification, or deletion of data, contact us at ${config.support.emailEn}.`,
           ],
         },
         {
@@ -403,7 +404,7 @@ export const en: Translations = {
           heading: '4. Data export, backup, and deletion',
           body: [
             'You can export your transactions and reports in PDF and CSV formats at any time from the application.',
-            `If you wish to delete your account and cloud-synced records, you can request it by writing from your registered email to ${config.support.email}.`,
+            `If you wish to delete your account and cloud-synced records, you can request it by writing from your registered email to ${config.support.emailEn}.`,
           ],
         },
         {
