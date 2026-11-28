@@ -8,6 +8,7 @@
   --color-emerald-deep: #059669;
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
 }
 
 @layer base {
@@ -22,6 +23,13 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .tabular-nums {

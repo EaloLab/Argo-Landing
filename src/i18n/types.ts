@@ -25,6 +25,7 @@ export interface Translations {
     titleStart: string;
     titleHighlight: string;
     titleEnd: string;
+    titleItalic: string;
     subtitle: string;
     primaryCta: string;
     primarySubnote: string;

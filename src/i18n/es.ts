@@ -18,7 +18,8 @@ export const es: Translations = {
     badge: 'ARGO: Patrimonio y Finanzas · Web, Android e iPhone',
     titleStart: 'Toma el control de tus finanzas, ',
     titleHighlight: 'patrimonio e inversiones',
-    titleEnd: ' en un solo lugar.',
+    titleEnd: ' en ',
+    titleItalic: 'un solo lugar.',
     subtitle:
       'Deja de depender de hojas de cálculo y apps separadas. Organiza cuentas, controla gastos en cualquier moneda y sigue tu portafolio multi-broker incluso sin internet.',
     primaryCta: `Obtener Argo Pro — ${formattedPrice}`,

@@ -18,7 +18,8 @@ export const en: Translations = {
     badge: 'ARGO: Wealth & Portfolio · Web, Android & iPhone',
     titleStart: 'Take full control of your finances, ',
     titleHighlight: 'net worth & investments',
-    titleEnd: ' in one place.',
+    titleEnd: ' in ',
+    titleItalic: 'one place.',
     subtitle:
       'Stop relying on fragile spreadsheets and scattered apps. Organize accounts, track spending in any currency, and follow your multi-broker portfolio even offline.',
     primaryCta: `Get Argo Pro — ${formattedPrice}`,

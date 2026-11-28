@@ -20,10 +20,11 @@ export function Hero({ t, onOpenIosGuide }: HeroProps) {
               {t.hero.badge}
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08]">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight text-white leading-[1.08]">
               {t.hero.titleStart}
               <span className="text-[#10B981]">{t.hero.titleHighlight}</span>
               {t.hero.titleEnd}
+              <span className="font-editorial text-white text-[1.12em] whitespace-nowrap">{t.hero.titleItalic}</span>
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
@@ -51,22 +52,24 @@ export function Hero({ t, onOpenIosGuide }: HeroProps) {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400">
-                <span>{t.hero.primarySubnote}</span>
+              <p className="text-xs sm:text-sm text-zinc-400">{t.hero.primarySubnote}</p>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href={config.urls.googlePlay}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#10B981] transition-colors underline decoration-white/20 underline-offset-4"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#1E1E1E]/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-200 hover:border-[#10B981]/50 hover:bg-[#2A2A2A] hover:text-white transition-colors"
                 >
-                  <Smartphone className="w-3.5 h-3.5 text-[#10B981]" />
+                  <Smartphone className="w-4 h-4 text-[#10B981]" />
                   {t.hero.androidCta}
                 </a>
                 <button
                   type="button"
                   onClick={onOpenIosGuide}
-                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#10B981] transition-colors underline decoration-white/20 underline-offset-4 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#1E1E1E]/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-200 hover:border-[#10B981]/50 hover:bg-[#2A2A2A] hover:text-white transition-colors cursor-pointer"
                 >
+                  <Smartphone className="w-4 h-4 text-[#10B981]" />
                   {t.hero.iosCta}
                 </button>
               </div>
