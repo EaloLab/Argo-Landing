@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { getWebAppDomain } from '../config';
 import {
   Database,
@@ -342,30 +343,33 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
         )}
       </div>
 
-      {isZoomed && !imgFailed && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={alt}
-          onClick={() => setIsZoomed(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
-        >
-          <button
-            type="button"
+      {isZoomed &&
+        !imgFailed &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
             onClick={() => setIsZoomed(false)}
-            aria-label="Cerrar vista ampliada"
-            className="fixed top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1E1E] border border-white/15 text-zinc-200 hover:text-white hover:border-[#10B981]/60 transition-colors cursor-pointer"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
           >
-            <X className="w-5 h-5" />
-          </button>
-          <img
-            src={screenshotSrc}
-            alt={alt}
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-[95vw] max-h-[90vh] w-auto h-auto rounded-xl border border-white/15 shadow-2xl bg-[#121212] object-contain"
-          />
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => setIsZoomed(false)}
+              aria-label="Cerrar vista ampliada"
+              className="fixed top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1E1E] border border-white/15 text-zinc-200 hover:text-white hover:border-[#10B981]/60 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={screenshotSrc}
+              alt={alt}
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-[95vw] max-h-[90vh] w-auto h-auto rounded-xl border border-white/15 shadow-2xl bg-[#121212] object-contain"
+            />
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

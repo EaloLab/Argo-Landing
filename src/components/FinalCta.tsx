@@ -1,6 +1,7 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { config } from '../config';
 import type { Translations } from '../i18n/types';
+import { Reveal } from './Reveal';
 
 interface FinalCtaProps {
   t: Translations;
@@ -9,7 +10,7 @@ interface FinalCtaProps {
 export function FinalCta({ t }: FinalCtaProps) {
   return (
     <section className="py-16 sm:py-24 border-t border-white/[0.07]">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#10B981]/30 bg-gradient-to-br from-[#1E1E1E] via-[#19231F] to-[#121212] p-8 sm:p-12 text-center space-y-6">
           <span className="inline-flex items-center rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1 text-xs font-semibold text-[#10B981]">
             {t.finalCta.badge}
@@ -42,7 +43,7 @@ export function FinalCta({ t }: FinalCtaProps) {
 
           <p className="text-xs text-zinc-400">{t.finalCta.note}</p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

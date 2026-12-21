@@ -52,6 +52,22 @@ export interface Translations {
     solutionHighlight: string;
     solutionCta: string;
   };
+  livePreview: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    periods: [string, string, string];
+    donutTitle: string;
+    donutBadge: string;
+    donutLabels: [string, string, string];
+    barsTitle: string;
+    barsBadge: string;
+    barLabels: [string, string, string, string];
+    portfolioTitle: string;
+    portfolioReturnLabel: string;
+    portfolioDividendsLabel: string;
+    note: string;
+  };
   spotlights: {
     eyebrow: string;
     title: string;

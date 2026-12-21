@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { config } from '../config';
 import type { Translations } from '../i18n/types';
 import { AppMockup } from './AppMockup';
+import { Reveal } from './Reveal';
 
 interface FeatureSpotlightsProps {
   t: Translations;
@@ -21,9 +22,9 @@ export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
   } as const;
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-16 sm:py-24 overflow-x-clip">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
-        <div className="max-w-3xl mx-auto text-center space-y-3">
+        <Reveal className="max-w-3xl mx-auto text-center space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#10B981]">
             {t.spotlights.eyebrow}
           </p>
@@ -31,7 +32,7 @@ export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
             {t.spotlights.title}
           </h2>
           <p className="text-base text-zinc-400">{t.spotlights.subtitle}</p>
-        </div>
+        </Reveal>
 
         <div className="space-y-20 sm:space-y-24">
           {t.spotlights.items.map((item, idx) => {
@@ -41,7 +42,10 @@ export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
                 key={item.id}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
               >
-                <div className={`lg:col-span-6 space-y-5 ${reversed ? 'lg:order-2' : ''}`}>
+                <Reveal
+                  direction={reversed ? 'right' : 'left'}
+                  className={`lg:col-span-6 space-y-5 ${reversed ? 'lg:order-2' : ''}`}
+                >
                   <span className="inline-flex items-center rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1 text-xs font-semibold text-[#10B981]">
                     {item.tag}
                   </span>
@@ -59,16 +63,20 @@ export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </Reveal>
 
-                <div className={`lg:col-span-6 ${reversed ? 'lg:order-1' : ''}`}>
+                <Reveal
+                  direction={reversed ? 'left' : 'right'}
+                  delay={120}
+                  className={`lg:col-span-6 ${reversed ? 'lg:order-1' : ''}`}
+                >
                   <AppMockup
                     screenshotSrc={screenshotMap[item.id]}
                     alt={altMap[item.id]}
                     variant={item.id}
                     frame={item.frame}
                   />
-                </div>
+                </Reveal>
               </div>
             );
           })}

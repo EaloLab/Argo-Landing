@@ -6,6 +6,7 @@ import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LegalPage } from './components/LegalPage';
+import { LiveMetricsShowcase } from './components/LiveMetricsShowcase';
 import { ModulesGrid } from './components/ModulesGrid';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
@@ -91,6 +92,7 @@ export function App() {
           <Hero t={t} onOpenIosGuide={openIosGuide} onGoToPricing={() => navigateHome('precios')} />
           <ArchitectureStrip t={t} />
           <ProblemSection t={t} onGoToPricing={() => navigateHome('precios')} />
+          <LiveMetricsShowcase t={t} />
           <FeatureSpotlights t={t} />
           <ModulesGrid t={t} />
           <PricingSection t={t} />

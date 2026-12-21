@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ExternalLink, KeyRound, MailCheck, ShieldCheck, Sparkles } from 'lucide-react';
 import { config } from '../config';
 import type { Translations } from '../i18n/types';
+import { Reveal } from './Reveal';
 
 interface PricingSectionProps {
   t: Translations;
@@ -16,7 +17,7 @@ export function PricingSection({ t }: PricingSectionProps) {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="max-w-3xl mx-auto text-center space-y-3">
+        <Reveal className="max-w-3xl mx-auto text-center space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#10B981]">
             {t.pricing.eyebrow}
           </p>
@@ -24,9 +25,10 @@ export function PricingSection({ t }: PricingSectionProps) {
             {t.pricing.title}
           </h2>
           <p className="text-base text-zinc-400">{t.pricing.subtitle}</p>
-        </div>
+        </Reveal>
 
-        <div
+        <Reveal
+          delay={80}
           className={
             showFreePlan
               ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch'
@@ -139,53 +141,57 @@ export function PricingSection({ t }: PricingSectionProps) {
               <p className="text-center text-xs text-zinc-400">{t.pricing.proPlan.ctaNote}</p>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Activación instantánea */}
-        <div className="rounded-2xl border border-white/[0.08] bg-[#1E1E1E] p-6 sm:p-8 space-y-5">
-          <h3 className="font-display text-lg font-bold text-white">{t.pricing.activation.title}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-xl bg-[#2A2A2A]/70 border border-white/[0.06] p-5 flex items-start gap-3.5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
-                <MailCheck className="w-5 h-5" />
-              </span>
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-white">{t.pricing.activation.sameEmailTitle}</p>
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  {t.pricing.activation.sameEmailDesc}
-                </p>
+        <Reveal delay={120}>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#1E1E1E] p-6 sm:p-8 space-y-5">
+            <h3 className="font-display text-lg font-bold text-white">{t.pricing.activation.title}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-xl bg-[#2A2A2A]/70 border border-white/[0.06] p-5 flex items-start gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
+                  <MailCheck className="w-5 h-5" />
+                </span>
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-white">{t.pricing.activation.sameEmailTitle}</p>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {t.pricing.activation.sameEmailDesc}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="rounded-xl bg-[#2A2A2A]/70 border border-white/[0.06] p-5 flex items-start gap-3.5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
-                <KeyRound className="w-5 h-5" />
-              </span>
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-white">{t.pricing.activation.otherEmailTitle}</p>
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                  {t.pricing.activation.otherEmailDesc}
-                </p>
+              <div className="rounded-xl bg-[#2A2A2A]/70 border border-white/[0.06] p-5 flex items-start gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
+                  <KeyRound className="w-5 h-5" />
+                </span>
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-white">{t.pricing.activation.otherEmailTitle}</p>
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    {t.pricing.activation.otherEmailDesc}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Garantía 7 días Hotmart (obligatorio) */}
-        <div className="rounded-2xl border border-[#10B981]/35 bg-[#10B981]/[0.08] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#10B981] text-[#121212] shadow-lg shadow-[#10B981]/25">
-            <ShieldCheck className="w-7 h-7" />
+        <Reveal delay={160}>
+          <div className="rounded-2xl border border-[#10B981]/35 bg-[#10B981]/[0.08] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#10B981] text-[#121212] shadow-lg shadow-[#10B981]/25">
+              <ShieldCheck className="w-7 h-7" />
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#10B981]">
+                {t.pricing.guarantee.title}
+              </p>
+              <h3 className="font-display text-xl font-bold text-white">
+                {t.pricing.guarantee.statement}
+              </h3>
+              <p className="text-sm text-zinc-300 leading-relaxed">{t.pricing.guarantee.description}</p>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#10B981]">
-              {t.pricing.guarantee.title}
-            </p>
-            <h3 className="font-display text-xl font-bold text-white">
-              {t.pricing.guarantee.statement}
-            </h3>
-            <p className="text-sm text-zinc-300 leading-relaxed">{t.pricing.guarantee.description}</p>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

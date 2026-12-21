@@ -74,6 +74,23 @@ export const en: Translations = {
     solutionHighlight: 'Better organization. Stronger control. Smarter decisions.',
     solutionCta: 'Start with Argo',
   },
+  livePreview: {
+    eyebrow: 'Interactive preview',
+    title: 'See your finances come alive in real time',
+    subtitle:
+      'Switch the timeframe to watch your net worth breakdown, budgets, and portfolio growth animate smoothly.',
+    periods: ['1M', '6M', '1Y'],
+    donutTitle: 'Net worth',
+    donutBadge: 'Live',
+    donutLabels: ['Investments', 'Liquid cash', 'Assets'],
+    barsTitle: 'Budgets & goals',
+    barsBadge: 'Monthly',
+    barLabels: ['Housing', 'Groceries', 'Travel Goal', 'Monthly investing'],
+    portfolioTitle: 'Multi-broker portfolio',
+    portfolioReturnLabel: 'Interactive sample data · Hover each bar to inspect',
+    portfolioDividendsLabel: 'Dividends',
+    note: 'Interactive demo preview with sample figures. Your real charts update automatically from your transactions.',
+  },
   spotlights: {
     eyebrow: 'Argo in action',
     title: 'Built for real control over your money',

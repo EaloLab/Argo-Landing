@@ -16,23 +16,32 @@ export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-medium text-[#10B981]">
+            <div
+              className="animate-argo-fade-up inline-flex items-center gap-2 rounded-full border border-[#10B981]/30 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-medium text-[#10B981]"
+              style={{ animationDelay: '0ms' }}
+            >
               <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
               {t.hero.badge}
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight text-white leading-[1.08]">
+            <h1
+              className="animate-argo-fade-up font-display text-4xl sm:text-5xl lg:text-[3.1rem] font-bold tracking-tight text-white leading-[1.08]"
+              style={{ animationDelay: '80ms' }}
+            >
               {t.hero.titleStart}
               <span className="text-[#10B981]">{t.hero.titleHighlight}</span>
               {t.hero.titleEnd}
               <span className="font-editorial text-white text-[1.12em] whitespace-nowrap">{t.hero.titleItalic}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            <p
+              className="animate-argo-fade-up text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl"
+              style={{ animationDelay: '160ms' }}
+            >
               {t.hero.subtitle}
             </p>
 
-            <div className="pt-2 space-y-3">
+            <div className="animate-argo-fade-up pt-2 space-y-3" style={{ animationDelay: '240ms' }}>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
                 <a
                   href="#precios"
@@ -80,7 +89,10 @@ export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
               </div>
             </div>
 
-            <ul className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/[0.08]">
+            <ul
+              className="animate-argo-fade-up pt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/[0.08]"
+              style={{ animationDelay: '320ms' }}
+            >
               {t.hero.trustPoints.map((point) => (
                 <li key={point} className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-300">
                   <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
@@ -90,7 +102,7 @@ export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 animate-argo-float">
             <AppMockup
               screenshotSrc={config.assets.screenshots.heroAccounts}
               alt="Captura de Argo mostrando cuentas líquidas y patrimonio neto"

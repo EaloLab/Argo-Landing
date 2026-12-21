@@ -74,6 +74,23 @@ export const es: Translations = {
     solutionHighlight: 'Más organización. Más control. Mejores decisiones.',
     solutionCta: 'Comenzar con Argo',
   },
+  livePreview: {
+    eyebrow: 'Visualización interactiva',
+    title: 'Así cobran vida tus finanzas en tiempo real',
+    subtitle:
+      'Cambia el período para ver cómo se actualizan tu distribución patrimonial, tus presupuestos y la evolución de tu portafolio.',
+    periods: ['1M', '6M', '1A'],
+    donutTitle: 'Patrimonio neto',
+    donutBadge: 'En vivo',
+    donutLabels: ['Inversiones', 'Liquidez', 'Bienes'],
+    barsTitle: 'Presupuestos y metas',
+    barsBadge: 'Mensual',
+    barLabels: ['Vivienda', 'Alimentación', 'Meta Viaje', 'Inversión mensual'],
+    portfolioTitle: 'Portafolio multi-broker',
+    portfolioReturnLabel: 'Datos de ejemplo interactivos · Pasa el cursor sobre cada barra',
+    portfolioDividendsLabel: 'Dividendos',
+    note: 'Vista interactiva de demostración con cifras ficticias. Tus gráficos reales se calculan automáticamente con tus movimientos.',
+  },
   spotlights: {
     eyebrow: 'Argo en acción',
     title: 'Diseñado para el control real de tu dinero',

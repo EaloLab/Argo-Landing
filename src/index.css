@@ -48,3 +48,52 @@
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+@keyframes argo-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes argo-glow {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes argo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-argo-float {
+  animation: argo-float 6s ease-in-out infinite;
+}
+
+.animate-argo-glow {
+  animation: argo-glow 5s ease-in-out infinite;
+}
+
+.animate-argo-fade-up {
+  animation: argo-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-argo-float,
+  .animate-argo-glow,
+  .animate-argo-fade-up {
+    animation: none;
+  }
+}

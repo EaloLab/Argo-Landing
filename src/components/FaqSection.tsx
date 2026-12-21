@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { config } from '../config';
 import type { Translations } from '../i18n/types';
+import { Reveal } from './Reveal';
 
 interface FaqSectionProps {
   t: Translations;
@@ -9,10 +10,9 @@ interface FaqSectionProps {
 }
 
 export function FaqSection({ t, openIndex, onToggle }: FaqSectionProps) {
-
   return (
     <section id="faq" className="py-16 sm:py-24 border-t border-white/[0.07] bg-[#151515]">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <Reveal className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#10B981]">
             {t.faq.eyebrow}
@@ -75,7 +75,7 @@ export function FaqSection({ t, openIndex, onToggle }: FaqSectionProps) {
             );
           })}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
