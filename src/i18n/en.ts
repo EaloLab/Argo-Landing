@@ -3,12 +3,13 @@ import type { Translations } from './types';
 
 const formattedPrice = getFormattedProPrice();
 const webAppDomain = getWebAppDomain();
+const showFreePlan = config.features.showFreePlan;
 
 export const en: Translations = {
   nav: {
     brandSubtitle: 'Wealth & Portfolio',
     features: 'Features',
-    pricing: 'Free vs. Pro',
+    pricing: showFreePlan ? 'Free vs. Pro' : 'Pricing',
     faq: 'FAQ',
     openArgo: 'Open Argo',
     getPro: 'Get Argo Pro',
@@ -137,7 +138,7 @@ export const en: Translations = {
         title: 'Live Multi-Currency',
         description:
           'Support for all world currencies and cryptocurrencies with automatic up-to-date exchange rates.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
       {
         id: 'investments',
@@ -168,22 +169,25 @@ export const en: Translations = {
         title: 'Vacation Mode',
         description:
           'Log travel expenses in another currency grouped by tag without distorting your base-currency reports.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
       {
         id: 'reports',
         title: 'PDF & CSV Accounting Reports',
         description:
           'Export print-ready PDF statements to share or keep, and generate full CSV backups.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
     ],
   },
   pricing: {
-    eyebrow: 'Transparent pricing',
-    title: 'Start for free or unlock Argo Pro for life',
-    subtitle:
-      'Try the full experience free on the web and upgrade to a Lifetime License with a single payment—no mandatory monthly subscriptions.',
+    eyebrow: showFreePlan ? 'Transparent pricing' : 'Lifetime license',
+    title: showFreePlan
+      ? 'Start for free or unlock Argo Pro for life'
+      : 'Unlock Argo Pro for life',
+    subtitle: showFreePlan
+      ? 'Try the full experience free on the web and upgrade to a Lifetime License with a single payment—no mandatory monthly subscriptions.'
+      : 'Get full access to the entire platform with a Lifetime License for a single payment—no monthly subscriptions.',
     freePlan: {
       name: 'Free Plan',
       badge: 'No credit card',
@@ -307,8 +311,9 @@ export const en: Translations = {
   finalCta: {
     badge: `Lifetime License · ${config.pricing.guaranteeDays}-Day Guarantee`,
     title: 'Stop managing your finances in separate places. Take control today.',
-    subtitle:
-      'Start free in seconds or lock in lifetime access to Argo Pro with a single payment and no monthly fees.',
+    subtitle: showFreePlan
+      ? 'Start free in seconds or lock in lifetime access to Argo Pro with a single payment and no monthly fees.'
+      : 'Lock in lifetime access to Argo Pro with a single payment, updates included, and no monthly fees.',
     primaryCta: `Get Argo Pro — ${formattedPrice}`,
     secondaryCta: 'Open Argo',
     note: `One-time payment of ${formattedPrice} · Instant activation · Backed by Hotmart`,
@@ -349,9 +354,15 @@ export const en: Translations = {
           ],
         },
         {
-          heading: '3. Free Plan and Argo Pro Lifetime License',
+          heading: showFreePlan
+            ? '3. Free Plan and Argo Pro Lifetime License'
+            : '3. Argo Pro Lifetime License',
           body: [
-            'The Free Plan lets you use essential Argo features with limits on the number of accounts, budgets, goals, debts, assets, and trial investments.',
+            ...(showFreePlan
+              ? [
+                  'The Free Plan lets you use essential Argo features with limits on the number of accounts, budgets, goals, debts, assets, and trial investments.',
+                ]
+              : []),
             `Argo Pro is offered on this website via a one-time payment of ${formattedPrice} processed by Hotmart. This purchase grants a personal, non-transferable lifetime license to use Pro features on the Web application (${config.urls.webApp}) and the Android application linked to the same user account.`,
           ],
         },

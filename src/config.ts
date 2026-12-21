@@ -35,6 +35,9 @@ export const config = {
     currency: 'USD',
     guaranteeDays: 7,
   },
+  features: {
+    showFreePlan: import.meta.env.VITE_SHOW_FREE_PLAN === 'true',
+  },
   support: {
     emailEs: envSupportEmailEs || envSupportEmail || 'soporte@argoapp.app',
     emailEn: envSupportEmailEn || envSupportEmail || 'support@argoapp.app',

@@ -7,6 +7,8 @@ interface PricingSectionProps {
 }
 
 export function PricingSection({ t }: PricingSectionProps) {
+  const showFreePlan = config.features.showFreePlan;
+
   return (
     <section id="precios" className="py-16 sm:py-24 border-t border-white/[0.07] relative overflow-hidden">
       <div
@@ -24,54 +26,66 @@ export function PricingSection({ t }: PricingSectionProps) {
           <p className="text-base text-zinc-400">{t.pricing.subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div
+          className={
+            showFreePlan
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch'
+              : 'max-w-3xl mx-auto'
+          }
+        >
           {/* Plan Gratis */}
-          <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1E1E1E] p-7 sm:p-8 flex flex-col justify-between">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-display text-xl font-bold text-white">{t.pricing.freePlan.name}</h3>
-                <span className="rounded-full bg-[#2A2A2A] px-3 py-1 text-xs font-medium text-zinc-300">
-                  {t.pricing.freePlan.badge}
-                </span>
-              </div>
-
-              <div>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display text-4xl font-bold text-white tabular-nums">
-                    {t.pricing.freePlan.price}
+          {showFreePlan && (
+            <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1E1E1E] p-7 sm:p-8 flex flex-col justify-between">
+              <div className="space-y-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl font-bold text-white">{t.pricing.freePlan.name}</h3>
+                  <span className="rounded-full bg-[#2A2A2A] px-3 py-1 text-xs font-medium text-zinc-300">
+                    {t.pricing.freePlan.badge}
                   </span>
-                  <span className="text-sm text-zinc-400">{t.pricing.freePlan.period}</span>
                 </div>
-                <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                  {t.pricing.freePlan.description}
-                </p>
+
+                <div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-4xl font-bold text-white tabular-nums">
+                      {t.pricing.freePlan.price}
+                    </span>
+                    <span className="text-sm text-zinc-400">{t.pricing.freePlan.period}</span>
+                  </div>
+                  <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                    {t.pricing.freePlan.description}
+                  </p>
+                </div>
+
+                <ul className="space-y-3 pt-2 border-t border-white/[0.08]">
+                  {t.pricing.freePlan.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-3 text-sm text-zinc-300">
+                      <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <ul className="space-y-3 pt-2 border-t border-white/[0.08]">
-                {t.pricing.freePlan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3 text-sm text-zinc-300">
-                    <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="pt-8">
+                <a
+                  href={config.urls.webApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#2A2A2A] px-5 py-3.5 text-sm font-semibold text-white hover:border-[#10B981]/50 hover:bg-[#333333] transition-colors"
+                >
+                  {t.pricing.freePlan.cta}
+                  <ExternalLink className="w-4 h-4 text-[#10B981]" />
+                </a>
+              </div>
             </div>
-
-            <div className="pt-8">
-              <a
-                href={config.urls.webApp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#2A2A2A] px-5 py-3.5 text-sm font-semibold text-white hover:border-[#10B981]/50 hover:bg-[#333333] transition-colors"
-              >
-                {t.pricing.freePlan.cta}
-                <ExternalLink className="w-4 h-4 text-[#10B981]" />
-              </a>
-            </div>
-          </div>
+          )}
 
           {/* Plan Argo Pro - Licencia Perpetua */}
-          <div className="lg:col-span-7 rounded-3xl border-2 border-[#10B981] bg-gradient-to-b from-[#1E1E1E] to-[#171D1A] p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-[#10B981]/10">
+          <div
+            className={`${
+              showFreePlan ? 'lg:col-span-7 ' : ''
+            }rounded-3xl border-2 border-[#10B981] bg-gradient-to-b from-[#1E1E1E] to-[#171D1A] p-7 sm:p-9 flex flex-col justify-between shadow-2xl shadow-[#10B981]/10`}
+          >
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-display text-2xl font-bold text-white">{t.pricing.proPlan.name}</h3>

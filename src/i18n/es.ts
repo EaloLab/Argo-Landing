@@ -3,12 +3,13 @@ import type { Translations } from './types';
 
 const formattedPrice = getFormattedProPrice();
 const webAppDomain = getWebAppDomain();
+const showFreePlan = config.features.showFreePlan;
 
 export const es: Translations = {
   nav: {
     brandSubtitle: 'Patrimonio y Finanzas',
     features: 'Funciones',
-    pricing: 'Gratis vs. Pro',
+    pricing: showFreePlan ? 'Gratis vs. Pro' : 'Precio',
     faq: 'Preguntas frecuentes',
     openArgo: 'Abrir Argo',
     getPro: 'Obtener Argo Pro',
@@ -137,7 +138,7 @@ export const es: Translations = {
         title: 'Multimoneda en Vivo',
         description:
           'Soporte para todas las divisas y criptomonedas con tasas de cambio automáticas actualizadas.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
       {
         id: 'investments',
@@ -168,22 +169,25 @@ export const es: Translations = {
         title: 'Modo Vacaciones',
         description:
           'Registra gastos de viaje en otra divisa agrupados por etiqueta sin alterar tus reportes en moneda base.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
       {
         id: 'reports',
         title: 'Reportes Contables PDF y CSV',
         description:
           'Exporta extractos listos para imprimir o compartir en PDF y genera respaldos completos en CSV.',
-        tag: 'Pro',
+        ...(showFreePlan ? { tag: 'Pro' } : {}),
       },
     ],
   },
   pricing: {
-    eyebrow: 'Planes transparentes',
-    title: 'Empieza gratis o desbloquea Argo Pro de por vida',
-    subtitle:
-      'Prueba la experiencia completa gratis en la web y pasa a Licencia Perpetua con un único pago, sin suscripciones mensuales obligatorias.',
+    eyebrow: showFreePlan ? 'Planes transparentes' : 'Licencia perpetua',
+    title: showFreePlan
+      ? 'Empieza gratis o desbloquea Argo Pro de por vida'
+      : 'Desbloquea Argo Pro de por vida',
+    subtitle: showFreePlan
+      ? 'Prueba la experiencia completa gratis en la web y pasa a Licencia Perpetua con un único pago, sin suscripciones mensuales obligatorias.'
+      : 'Accede a toda la plataforma con Licencia Perpetua mediante un único pago, sin suscripciones mensuales.',
     freePlan: {
       name: 'Plan Gratis',
       badge: 'Sin tarjeta de crédito',
@@ -307,8 +311,9 @@ export const es: Translations = {
   finalCta: {
     badge: `Licencia Perpetua · Garantía de ${config.pricing.guaranteeDays} días`,
     title: 'Deja de administrar tus finanzas por separado. Toma el control hoy.',
-    subtitle:
-      'Empieza gratis en segundos o asegura tu acceso vitalicio a Argo Pro por un único pago y sin mensualidades.',
+    subtitle: showFreePlan
+      ? 'Empieza gratis en segundos o asegura tu acceso vitalicio a Argo Pro por un único pago y sin mensualidades.'
+      : 'Asegura tu acceso vitalicio a Argo Pro por un único pago, con actualizaciones incluidas y sin mensualidades.',
     primaryCta: `Obtener Argo Pro — ${formattedPrice}`,
     secondaryCta: 'Abrir Argo',
     note: `Pago único de ${formattedPrice} · Activación inmediata · Respaldado por Hotmart`,
@@ -349,9 +354,15 @@ export const es: Translations = {
           ],
         },
         {
-          heading: '3. Plan Gratis y Licencia Perpetua Argo Pro',
+          heading: showFreePlan
+            ? '3. Plan Gratis y Licencia Perpetua Argo Pro'
+            : '3. Licencia Perpetua Argo Pro',
           body: [
-            'El Plan Gratis permite utilizar funciones esenciales de Argo con límites en el número de cuentas, presupuestos, metas, deudas, bienes y activos de prueba.',
+            ...(showFreePlan
+              ? [
+                  'El Plan Gratis permite utilizar funciones esenciales de Argo con límites en el número de cuentas, presupuestos, metas, deudas, bienes y activos de prueba.',
+                ]
+              : []),
             `Argo Pro se comercializa en esta web mediante un pago único de ${formattedPrice} procesado por Hotmart. Esta compra otorga una licencia perpetua personal e intransferible para utilizar las funciones Pro en la aplicación Web (${config.urls.webApp}) y en la aplicación Android vinculadas a la misma cuenta de usuario.`,
           ],
         },
