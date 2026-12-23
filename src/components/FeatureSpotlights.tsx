@@ -1,25 +1,41 @@
 import { Check } from 'lucide-react';
 import { config } from '../config';
-import type { Translations } from '../i18n/types';
+import type { Locale, Translations } from '../i18n/types';
 import { AppMockup } from './AppMockup';
 import { Reveal } from './Reveal';
 
 interface FeatureSpotlightsProps {
   t: Translations;
+  locale: Locale;
 }
 
-export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
+export function FeatureSpotlights({ t, locale }: FeatureSpotlightsProps) {
   const screenshotMap = {
     investments: config.assets.screenshots.investmentsBrokers,
     budgets: config.assets.screenshots.budgetsGoals,
     transactions: config.assets.screenshots.transactionsMulticurrency,
   } as const;
 
-  const altMap = {
-    investments: 'Captura de portafolio de inversiones y brokers en Argo',
-    budgets: 'Captura de presupuestos y metas de ahorro en Argo',
-    transactions: 'Captura de transacciones, multimoneda en vivo y Modo Vacaciones en Argo',
+  const videoMap = {
+    investments: config.assets.videos.investments,
+    budgets: config.assets.videos.budgetsGoals,
+    transactions: config.assets.videos.transactions,
   } as const;
+
+  const altMap =
+    locale === 'en'
+      ? ({
+          investments: 'Argo investment portfolio and multi-broker performance video clip',
+          budgets: 'Argo budgets, loans, savings goals, and net worth equity video clip',
+          transactions: 'Argo history with smart filters, period summary, and detail video clip',
+        } as const)
+      : ({
+          investments: 'Video del portafolio de inversiones y brokers en Argo',
+          budgets: 'Video de presupuestos, préstamos, metas de ahorro y patrimonio en Argo',
+          transactions: 'Video del historial con filtros inteligentes, resumen del período y detalle en Argo',
+        } as const);
+
+  const expandLabel = locale === 'en' ? 'Expand' : 'Ampliar';
 
   return (
     <section className="py-16 sm:py-24 overflow-x-clip">
@@ -72,9 +88,11 @@ export function FeatureSpotlights({ t }: FeatureSpotlightsProps) {
                 >
                   <AppMockup
                     screenshotSrc={screenshotMap[item.id]}
+                    videoSrc={videoMap[item.id]}
+                    expandLabel={expandLabel}
                     alt={altMap[item.id]}
                     variant={item.id}
-                    frame={item.frame}
+                    frame="browser"
                   />
                 </Reveal>
               </div>

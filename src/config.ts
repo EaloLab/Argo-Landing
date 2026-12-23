@@ -54,6 +54,13 @@ export const config = {
       budgetsGoals: '/screenshots/budgets-goals.png',
       transactionsMulticurrency: '/screenshots/transactions-multicurrency.png',
     },
+    videos: {
+      heroEs: '/videos/argo-promo-es.mp4',
+      heroEn: '/videos/argo-promo-en.mp4',
+      investments: '/videos/clip-investments.mp4',
+      budgetsGoals: '/videos/clip-budgets-goals.mp4',
+      transactions: '/videos/clip-transactions.mp4',
+    },
   },
 } as const;
 

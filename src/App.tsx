@@ -89,11 +89,16 @@ export function App() {
 
       {route === 'home' ? (
         <main className="flex-1">
-          <Hero t={t} onOpenIosGuide={openIosGuide} onGoToPricing={() => navigateHome('precios')} />
+          <Hero
+            t={t}
+            locale={locale}
+            onOpenIosGuide={openIosGuide}
+            onGoToPricing={() => navigateHome('precios')}
+          />
           <ArchitectureStrip t={t} />
           <ProblemSection t={t} onGoToPricing={() => navigateHome('precios')} />
           <LiveMetricsShowcase t={t} />
-          <FeatureSpotlights t={t} />
+          <FeatureSpotlights t={t} locale={locale} />
           <ModulesGrid t={t} />
           <PricingSection t={t} />
           <FaqSection

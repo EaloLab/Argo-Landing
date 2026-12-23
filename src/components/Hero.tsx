@@ -1,15 +1,21 @@
 import { ArrowRight, CheckCircle2, ExternalLink, Smartphone } from 'lucide-react';
 import { config } from '../config';
-import type { Translations } from '../i18n/types';
+import type { Locale, Translations } from '../i18n/types';
 import { AppMockup } from './AppMockup';
 
 interface HeroProps {
   t: Translations;
+  locale: Locale;
   onOpenIosGuide: () => void;
   onGoToPricing: () => void;
 }
 
-export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
+export function Hero({ t, locale, onOpenIosGuide, onGoToPricing }: HeroProps) {
+  const heroVideoSrc = locale === 'en' ? config.assets.videos.heroEn : config.assets.videos.heroEs;
+  const labels =
+    locale === 'en'
+      ? { expand: 'Expand', unmute: 'Unmute', mute: 'Mute' }
+      : { expand: 'Ampliar', unmute: 'Activar audio', mute: 'Silenciar' };
   return (
     <section id="top" className="relative overflow-hidden bg-hero-glow">
       <div className="absolute inset-0 bg-fintech-grid pointer-events-none opacity-60" aria-hidden="true" />
@@ -105,9 +111,18 @@ export function Hero({ t, onOpenIosGuide, onGoToPricing }: HeroProps) {
           <div className="lg:col-span-6 animate-argo-float">
             <AppMockup
               screenshotSrc={config.assets.screenshots.heroAccounts}
-              alt="Captura de Argo mostrando cuentas líquidas y patrimonio neto"
+              videoSrc={heroVideoSrc}
+              hasAudio
+              expandLabel={labels.expand}
+              unmuteLabel={labels.unmute}
+              muteLabel={labels.mute}
+              alt={
+                locale === 'en'
+                  ? 'Argo promo video showing net worth, accounts, budgets, and investments'
+                  : 'Video promocional de Argo mostrando patrimonio neto, cuentas, presupuestos e inversiones'
+              }
               variant="hero"
-              frame="phone"
+              frame="browser"
               size="lg"
             />
           </div>

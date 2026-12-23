@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getWebAppDomain } from '../config';
 import {
@@ -8,6 +8,8 @@ import {
   Plane,
   ShieldCheck,
   TrendingUp,
+  Volume2,
+  VolumeX,
   Wallet,
   AlertTriangle,
   PiggyBank,
@@ -18,6 +20,11 @@ export type MockupVariant = 'hero' | 'investments' | 'budgets' | 'transactions';
 
 interface AppMockupProps {
   screenshotSrc: string;
+  videoSrc?: string;
+  hasAudio?: boolean;
+  expandLabel?: string;
+  unmuteLabel?: string;
+  muteLabel?: string;
   alt: string;
   variant: MockupVariant;
   frame?: 'phone' | 'browser';
@@ -265,10 +272,69 @@ function TransactionsFallbackPreview() {
   );
 }
 
-export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size = 'md' }: AppMockupProps) {
+export function AppMockup({
+  screenshotSrc,
+  videoSrc,
+  hasAudio = false,
+  expandLabel = 'Ampliar',
+  unmuteLabel = 'Activar audio',
+  muteLabel = 'Silenciar',
+  alt,
+  variant,
+  frame = 'phone',
+  size = 'md',
+}: AppMockupProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [imgFailed, setImgFailed] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
-  const maxWidthClass = size === 'lg' ? 'max-w-[600px]' : 'max-w-[460px]';
+  const [isMuted, setIsMuted] = useState(true);
+  const [inView, setInView] = useState(false);
+  const maxWidthClass =
+    size === 'lg' ? 'max-w-[640px]' : videoSrc ? 'max-w-[600px]' : 'max-w-[460px]';
+  const showVideo = Boolean(videoSrc) && !videoFailed;
+
+  useEffect(() => {
+    setVideoFailed(false);
+    setIsMuted(true);
+  }, [videoSrc]);
+
+  useEffect(() => {
+    if (!showVideo) return;
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [showVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!showVideo || !video) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (inView && !isZoomed && !prefersReduced) {
+      video.play().catch(() => {
+        // Autoplay may be blocked by browser policy; user can interact manually.
+      });
+    } else {
+      video.pause();
+    }
+  }, [inView, isZoomed, showVideo, videoSrc]);
 
   useEffect(() => {
     if (!isZoomed) return;
@@ -278,6 +344,21 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isZoomed]);
+
+  const handleToggleMute = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setIsMuted((prev) => {
+      const next = !prev;
+      const video = videoRef.current;
+      if (video) {
+        video.muted = next;
+        if (!next) {
+          video.play().catch(() => {});
+        }
+      }
+      return next;
+    });
+  };
 
   const renderFallback = () => {
     switch (variant) {
@@ -293,7 +374,7 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
   };
 
   return (
-    <div className={`relative mx-auto w-full ${maxWidthClass}`}>
+    <div ref={containerRef} className={`relative mx-auto w-full ${maxWidthClass}`}>
       <div
         className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#10B981]/20 via-[#059669]/10 to-transparent blur-2xl pointer-events-none"
         aria-hidden="true"
@@ -319,11 +400,67 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
           </div>
         )}
 
-        {!imgFailed ? (
+        {showVideo ? (
+          <div
+            onClick={() => setIsZoomed(true)}
+            role="button"
+            tabIndex={0}
+            aria-label={`${expandLabel}: ${alt}`}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsZoomed(true);
+              }
+            }}
+            className="group relative block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
+          >
+            <video
+              key={videoSrc}
+              ref={videoRef}
+              src={videoSrc}
+              poster={screenshotSrc}
+              muted={isMuted}
+              loop
+              playsInline
+              preload="metadata"
+              onError={() => setVideoFailed(true)}
+              className="w-full aspect-[1304/1080] block object-cover bg-[#121212]"
+            />
+            <div className="absolute bottom-3 right-3 flex items-center gap-2">
+              {hasAudio && (
+                <button
+                  type="button"
+                  onClick={handleToggleMute}
+                  aria-label={isMuted ? unmuteLabel : muteLabel}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#121212]/85 border border-white/15 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:text-white hover:border-[#10B981]/60 transition-colors backdrop-blur-sm cursor-pointer"
+                >
+                  {isMuted ? (
+                    <VolumeX className="w-3.5 h-3.5 text-[#10B981]" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5 text-[#10B981]" />
+                  )}
+                  <span className="hidden sm:inline">{isMuted ? unmuteLabel : muteLabel}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsZoomed(true);
+                }}
+                aria-label={`${expandLabel}: ${alt}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#121212]/85 border border-white/15 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:text-white hover:border-[#10B981]/60 transition-colors backdrop-blur-sm cursor-pointer"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-[#10B981]" />
+                <span className="hidden sm:inline">{expandLabel}</span>
+              </button>
+            </div>
+          </div>
+        ) : !imgFailed ? (
           <button
             type="button"
             onClick={() => setIsZoomed(true)}
-            aria-label={`Ampliar imagen: ${alt}`}
+            aria-label={`${expandLabel}: ${alt}`}
             className="group relative block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
           >
             <img
@@ -335,7 +472,7 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
             />
             <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#121212]/85 border border-white/15 px-2.5 py-1 text-[11px] font-medium text-zinc-200 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
               <Maximize2 className="w-3 h-3 text-[#10B981]" />
-              Ampliar
+              {expandLabel}
             </span>
           </button>
         ) : (
@@ -344,7 +481,7 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
       </div>
 
       {isZoomed &&
-        !imgFailed &&
+        (showVideo || !imgFailed) &&
         createPortal(
           <div
             role="dialog"
@@ -361,12 +498,25 @@ export function AppMockup({ screenshotSrc, alt, variant, frame = 'phone', size =
             >
               <X className="w-5 h-5" />
             </button>
-            <img
-              src={screenshotSrc}
-              alt={alt}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-[95vw] max-h-[90vh] w-auto h-auto rounded-xl border border-white/15 shadow-2xl bg-[#121212] object-contain"
-            />
+            {showVideo ? (
+              <video
+                src={videoSrc}
+                poster={screenshotSrc}
+                controls
+                autoPlay
+                playsInline
+                muted={!hasAudio}
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-[94vw] max-h-[88vh] w-auto h-auto rounded-xl border border-white/15 shadow-2xl bg-[#121212]"
+              />
+            ) : (
+              <img
+                src={screenshotSrc}
+                alt={alt}
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-[95vw] max-h-[90vh] w-auto h-auto rounded-xl border border-white/15 shadow-2xl bg-[#121212] object-contain"
+              />
+            )}
           </div>,
           document.body
         )}
